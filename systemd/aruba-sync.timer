@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly Aruba -> NetBox sync, after the vCenter sync
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+Unit=aruba-sync.service
+
+[Install]
+WantedBy=timers.target

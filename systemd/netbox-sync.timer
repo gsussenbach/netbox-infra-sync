@@ -1,0 +1,11 @@
+[Unit]
+Description=Nightly vCenter -> NetBox sync
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=15min
+Persistent=true
+Unit=netbox-sync.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+# /etc/netbox-sync/aruba-shadow-ignore.txt
+# Accepted differences for the Aruba sync: one substring per line.
+# A finding that contains any of these is counted as "Ignored" and never written.
+# Keep it short: every line hides a real difference.
+
+# Example: a VLAN name NetBox keeps on purpose
+# VLAN 31 is "Monitoring (VLAN 31)"
+
+# Example: a retired switch still listed in Central (serial number)
+# SG00XX0000

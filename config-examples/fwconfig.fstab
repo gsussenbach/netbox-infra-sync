@@ -1,0 +1,3 @@
+# /etc/fstab entry: the Firebox configuration share, read-only.
+# Credentials file (0600 root):  username=svc-netbox-fbcfgread / password=... / domain=example.com
+//fileserver.example.com/Shares/Network/Configuration  /mnt/fwconfig  cifs  ro,credentials=/etc/netbox-sync/fwconfig.cred,uid=netbox-sync,gid=netbox-sync,file_mode=0440,dir_mode=0550,vers=3.0,nofail,x-systemd.automount,_netdev  0  0

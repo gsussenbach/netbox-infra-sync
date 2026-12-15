@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly Firebox config -> NetBox sync, after the Aruba sync
+
+[Timer]
+OnCalendar=*-*-* 03:45:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

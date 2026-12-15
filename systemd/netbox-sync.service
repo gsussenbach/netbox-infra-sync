@@ -1,0 +1,29 @@
+# vCenter -> NetBox: netbox-sync behind the guard, report by mail afterwards.
+# Reference unit: adjust paths to where you installed netbox-sync.
+[Unit]
+Description=vCenter -> NetBox sync (netbox-sync behind netbox_sync_guard.py)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=netbox-sync
+Group=netbox-sync
+UMask=0027
+EnvironmentFile=/etc/netbox-sync/token.env
+# Python "requests" trusts certifi, not the OS store: needed with an internal CA
+Environment=REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+# guard: snapshot -> sync -> snapshot -> compare. Limits: orphans per run, objects created per run.
+ExecStart=/opt/netbox-sync/venv/bin/python /opt/netbox-sync/bin/netbox_sync_guard.py run \
+    --max-orphans 10 --max-new-objects 3000 -- \
+    /opt/netbox-sync/venv/bin/python /opt/netbox-sync/netbox-sync/netbox-sync.py -c /etc/netbox-sync/settings.ini
+# runs whether the job passed or failed: a report every night, silence means the timer did not fire
+ExecStopPost=/usr/bin/python3 /opt/netbox-sync/bin/netbox_sync_report.py
+TimeoutStartSec=2h
+# sandbox
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/log/netbox-sync /opt/netbox-sync/cache
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

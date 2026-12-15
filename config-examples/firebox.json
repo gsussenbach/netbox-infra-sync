@@ -1,0 +1,9 @@
+{
+  "ignore": ["LAB-FIREBOX", "Firebox"],
+  "vm_names": {
+    "fireware-system-name": "netbox-vm-name"
+  },
+  "accepted_duplicate_ips": [
+    ["Branch-M690", "10.255.255.14"]
+  ]
+}

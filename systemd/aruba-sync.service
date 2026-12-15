@@ -1,0 +1,16 @@
+[Unit]
+Description=Sync Aruba CX switches into NetBox (aruba_sync.py sync)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=netbox-sync
+Group=netbox-sync
+UMask=0027
+# never write at the same time as the vCenter sync: wait for it to finish
+ExecStartPre=/bin/sh -c 'n=0; while systemctl is-active --quiet netbox-sync.service; do n=$((n+1)); [ $n -gt 120 ] && exit 1; sleep 30; done'
+ExecStart=/usr/bin/python3 /opt/netbox-sync/bin/aruba_sync.py sync
+TimeoutStartSec=2h
+# 4 = a write failed, 5 = held by the guard: reported by email, not a unit failure loop
+SuccessExitStatus=4 5

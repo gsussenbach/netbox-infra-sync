@@ -1,0 +1,18 @@
+[Unit]
+Description=Firebox config backups -> NetBox (fw_sync.py sync)
+
+After=network-online.target aruba-sync.service
+Wants=network-online.target
+RequiresMountsFor=/mnt/fwconfig
+
+[Service]
+Type=oneshot
+User=netbox-sync
+Group=netbox-sync
+UMask=0027
+# run after the vCenter and Aruba syncs: wait while either is still running (max 60 min)
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 120); do systemctl is-active --quiet netbox-sync.service aruba-sync.service || exit 0; sleep 30; done; exit 0'
+ExecStart=/usr/bin/python3 /opt/netbox-sync/bin/fw_sync.py sync
+TimeoutStartSec=2h
+# 4 = a write failed, 5 = held by the guard: both are reported by mail, not unit failures
+SuccessExitStatus=4 5
